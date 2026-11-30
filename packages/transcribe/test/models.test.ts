@@ -64,7 +64,14 @@ describe("LOCAL_MODELS", () => {
     expect(defaultModelDir()).toMatch(/clipy-local[\\/]models$/);
   });
 });
-
+describe("modelStatus", () => {
+  it("names the valid models when given an unknown one", () => {
+    const valid = Object.keys(LOCAL_MODELS).join(", ");
+    expect(() => modelStatus("not-a-model" as never)).toThrow(
+      `Unknown local model "not-a-model" (expected one of: ${valid})`,
+    );
+  });
+});
 describe("formatBytes", () => {
   it("formats 0 as 0 KB", () => {
     expect(formatBytes(0)).toBe("0 KB");
