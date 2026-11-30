@@ -152,7 +152,9 @@ export function modelFilePaths(model: LocalModelId, dir: string): Record<string,
 }
 
 export function modelStatus(model: LocalModelId, modelDir?: string): { installed: boolean; dir: string } {
-  if (!(model in LOCAL_MODELS)) throw new Error(`Unknown local model "${model}"`);
+  if (!(model in LOCAL_MODELS)) {
+  throw new Error(`Unknown local model "${model}" (expected one of: ${Object.keys(LOCAL_MODELS).join(", ")})`);
+}
   const dir = join(modelDir ?? defaultModelDir(), model);
   let installed = false;
   try {
